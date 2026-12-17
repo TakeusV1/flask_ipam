@@ -5,8 +5,8 @@
 <div class="container">
     <div class="row">
         <div class="col-12">
-            <h1 class="display-4">Admin Panel</h1>
-            <p class="lead">Welcome {{current_user.username}} to the admin dashboard.</p>
+            <h1 class="fs-4xl">Admin Panel</h1>
+            <p class="fs-lg">Welcome {{current_user.username}} to the admin dashboard.</p>
         </div>
     </div>
     <div class="row">
@@ -40,18 +40,18 @@
                                         hx-get="{{ url_for('admin.user_modal_edit',user_id=user.id) }}" 
                                         hx-trigger="click" 
                                         hx-target="#modal-edit" 
-                                        data-bs-toggle="modal" 
+                                        data-bs-toggle="dialog" 
                                         data-bs-target="#modal-edit" 
-                                        class="btn btn-sm btn-warning"
+                                        class="btn btn-sm btn-solid theme-warning"
                                         > Edit
                                     </button>
                                     <button 
                                         hx-get="{{ url_for('admin.user_modal_delete',user_id=user.id) }}" 
                                         hx-trigger="click" 
                                         hx-target="#modal-del" 
-                                        data-bs-toggle="modal" 
+                                        data-bs-toggle="dialog" 
                                         data-bs-target="#modal-del" 
-                                        class="btn btn-sm btn-danger"
+                                        class="btn btn-sm btn-solid theme-danger"
                                         > Delete
                                     </button>
                                 </td>
@@ -86,7 +86,7 @@
                             <label class="form-label">Is Readonly?</label>
                             {{ form.is_readonly(class="form-control") }}
                         </div>
-                        <button type="submit" class="btn btn-secondary w-100">Submit</button>
+                        <button type="submit" class="btn btn-solid theme-secondary w-100">Submit</button>
                     </form>
                 </div>
             </div>
@@ -94,22 +94,6 @@
     </div>
 </div>
 <!-- MODAL -->
-<div id="modal-del"
-    class="modal modal-blur fade"
-    style="display: none"
-    aria-hidden="false"
-    tabindex="-1">
-    <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
-        <div class="modal-content"></div>
-    </div>
-</div>
-<div id="modal-edit"
-    class="modal modal-blur fade"
-    style="display: none"
-    aria-hidden="false"
-    tabindex="-1">
-    <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
-        <div class="modal-content"></div>
-    </div>
-</div>
+<dialog id="modal-del" class="dialog dialog-lg"></dialog>
+<dialog id="modal-edit" class="dialog dialog-lg"></dialog>
 {% endblock %}

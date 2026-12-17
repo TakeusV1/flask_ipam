@@ -63,9 +63,9 @@
                                         hx-get="{{ url_for('inventory.item_view_modal',item_id=item.id) }}?page={{current_page}}" 
                                         hx-trigger="click" 
                                         hx-target="#modal-view" 
-                                        data-bs-toggle="modal" 
+                                        data-bs-toggle="dialog" 
                                         data-bs-target="#modal-view" 
-                                        class="btn btn-sm btn-outline-info"
+                                        class="btn btn-sm btn-outline theme-info"
                                         style="padding-top:1px;padding-bottom:1px"
                                     > Details
                                     </button>
@@ -74,9 +74,9 @@
                                         hx-get="{{ url_for('inventory.item_edit_modal',item_id=item.id) }}?page={{current_page}}" 
                                         hx-trigger="click" 
                                         hx-target="#modal-edit" 
-                                        data-bs-toggle="modal" 
+                                        data-bs-toggle="dialog" 
                                         data-bs-target="#modal-edit" 
-                                        class="btn btn-sm btn-outline-primary"
+                                        class="btn btn-sm btn-outline theme-primary"
                                         style="padding-top:1px;padding-bottom:1px"
                                     > Edit
                                     </button>
@@ -84,9 +84,9 @@
                                         hx-get="{{ url_for('inventory.item_del_modal',item_id=item.id) }}?page={{current_page}}" 
                                         hx-trigger="click" 
                                         hx-target="#modal-del" 
-                                        data-bs-toggle="modal" 
+                                        data-bs-toggle="dialog" 
                                         data-bs-target="#modal-del" 
-                                        class="btn btn-sm btn-outline-danger"
+                                        class="btn btn-sm btn-outline theme-danger"
                                         style="padding-top:1px;padding-bottom:1px"
                                     > Delete
                                     </button> 
@@ -103,31 +103,7 @@
     </div>
 </div>
 <!-- MODAL -->
-<div id="modal-del"
-    class="modal modal-blur fade"
-    style="display: none"
-    aria-hidden="false"
-    tabindex="-1">
-    <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
-        <div class="modal-content"></div>
-    </div>
-</div>
-<div id="modal-edit"
-    class="modal modal-blur fade"
-    style="display: none"
-    aria-hidden="false"
-    tabindex="-1">
-    <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
-        <div class="modal-content"></div>
-    </div>
-</div>
-<div id="modal-view"
-    class="modal modal-blur fade"
-    style="display: none"
-    aria-hidden="false"
-    tabindex="-1">
-    <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
-        <div class="modal-content"></div>
-    </div>
-</div>
+<dialog id="modal-del" class="dialog dialog-lg"></dialog>
+<dialog id="modal-edit" class="dialog dialog-lg"></dialog>
+<dialog id="modal-view" class="dialog dialog-lg"></dialog>
 {% endblock %}

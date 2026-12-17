@@ -1,98 +1,84 @@
+{# Content swapped by htmx into a <dialog class="dialog"> container #}
 {% if modal.modal_type == 'form' %}
-<div class="modal-dialog">
-    <form method="post" action="{{modal.form_url}}{% if pagination_active %}?page={{old_page}}{%endif%}">
+<form class="d-contents" method="post" action="{{modal.form_url}}{% if pagination_active %}?page={{old_page}}{%endif%}">
     {{ form.csrf_token }}
-    <div class="modal-content">
-        <div class="modal-header">
-            <h5 class="modal-title text-{{modal.color}}">{{ modal.title }}</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-            {% if modal.inventory %}
-            {{ modal.body|safe }}<hr>
-            <div class="row">
-                {% for entry in form %}
-                {% if entry.id != 'csrf_token' %}
-                {% if entry.id == 'item_notes' %}
-                <div class="col-12">
-                    {{ entry.label(class="form-label") }}<br>
-                    {{ entry(class="form-control",placeholder='Notes, EX : Patch Panel/Switch...') }}
-                </div>
-                {% elif entry.id == 'item_ip_allocations' %}
-                <div class="col-12">
-                    {{ entry.label(class="form-label") }}<br>
-                    {{ entry(class="form-control",placeholder='192.168.1.1,192.168.1.2 (separate with ,)') }}
-                </div>
-                {% else %}
-                <div class="col-6">
-                    <div class="mb-2">
-                        {{ entry.label(class="form-label") }}<br>
-                        {{ entry(class="form-control") }}
-                    </div>
-                </div>
-                {% endif %}
-                {% endif %}
-                {% endfor %}
+    <div class="dialog-header">
+        <h5 class="dialog-title fg-{{modal.color}}">{{ modal.title }}</h5>
+        <button type="button" class="btn-close ms-auto" data-bs-dismiss="dialog" aria-label="Close"></button>
+    </div>
+    <div class="dialog-body">
+        {% if modal.inventory %}
+        {{ modal.body|safe }}<hr>
+        <div class="row">
+            {% for entry in form %}
+            {% if entry.id != 'csrf_token' %}
+            {% if entry.id == 'item_notes' %}
+            <div class="col-12">
+                {{ entry.label(class="form-label") }}<br>
+                {{ entry(class="form-control",placeholder='Notes, EX : Patch Panel/Switch...') }}
+            </div>
+            {% elif entry.id == 'item_ip_allocations' %}
+            <div class="col-12">
+                {{ entry.label(class="form-label") }}<br>
+                {{ entry(class="form-control",placeholder='192.168.1.1,192.168.1.2 (separate with ,)') }}
             </div>
             {% else %}
-            <p>
-                {% for entry in form %}
-                {% if entry.id != 'csrf_token' %}
-                <div class="mb-3">
-                {{ entry.label(class="form-label") }}<br>
-                {{ entry(class="form-control") }}
+            <div class="col-6">
+                <div class="mb-2">
+                    {{ entry.label(class="form-label") }}<br>
+                    {{ entry(class="form-control") }}
                 </div>
-                {% endif %}
-                {% endfor %}
-            </p>
-            {% endif %}
-        </div>  
-        <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-            <button type="submit" class="btn btn-{{modal.color}}">{{modal.action_text}}</button>
-        </div>
-    </div>
-    </form>
-</div>
-{% elif modal.modal_type == 'infos' %}
-<div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content">
-        <div class="modal-header">
-            <h5 class="modal-title text-{{modal.color}}">{{ modal.title|safe }}</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-            <div class="row">
-                {% for info in informations %}
-                <div class="{{info[2]}}">
-                    <div class="mb-3">
-                        <label for="{{info[0]}}">{{info[0]}}</label>
-                        <input class="form-control" type="text" id="{{info[0]}}" value="{{info[1]}}" readonly>
-                        <!--{{ key }} : {{ value }}-->
-                    </div>
-                </div>
-                {% endfor %}
             </div>
-        </div>  
-        <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            {% endif %}
+            {% endif %}
+            {% endfor %}
         </div>
+        {% else %}
+        {% for entry in form %}
+        {% if entry.id != 'csrf_token' %}
+        <div class="mb-3">
+            {{ entry.label(class="form-label") }}<br>
+            {{ entry(class="form-control") }}
+        </div>
+        {% endif %}
+        {% endfor %}
+        {% endif %}
     </div>
+    <div class="dialog-footer">
+        <button type="button" class="btn btn-solid theme-secondary" data-bs-dismiss="dialog">Close</button>
+        <button type="submit" class="btn btn-solid theme-{{modal.color}}">{{modal.action_text}}</button>
+    </div>
+</form>
+{% elif modal.modal_type == 'infos' %}
+<div class="dialog-header">
+    <h5 class="dialog-title fg-{{modal.color}}">{{ modal.title|safe }}</h5>
+    <button type="button" class="btn-close ms-auto" data-bs-dismiss="dialog" aria-label="Close"></button>
+</div>
+<div class="dialog-body">
+    <div class="row">
+        {% for info in informations %}
+        <div class="{{info[2]}}">
+            <div class="mb-3">
+                <label class="form-label" for="{{info[0]}}">{{info[0]}}</label>
+                <input class="form-control" type="text" id="{{info[0]}}" value="{{info[1]}}" readonly>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+<div class="dialog-footer">
+    <button type="button" class="btn btn-solid theme-secondary" data-bs-dismiss="dialog">Close</button>
 </div>
 {% else %}
-<div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content">
-        <div class="modal-header">
-            <h5 class="modal-title text-{{modal.color}}">{{ modal.title|safe }}</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-            <p>{{ modal.body|safe }}</p>
-        </div>  
-        <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-            <a href="{{modal.action_url}}{% if pagination_active %}?page={{old_page}}{%endif%}" class="btn btn-{{modal.color}}">{{modal.action_text}}</a>
-        </div>
-    </div>
+<div class="dialog-header">
+    <h5 class="dialog-title fg-{{modal.color}}">{{ modal.title|safe }}</h5>
+    <button type="button" class="btn-close ms-auto" data-bs-dismiss="dialog" aria-label="Close"></button>
+</div>
+<div class="dialog-body">
+    <p>{{ modal.body|safe }}</p>
+</div>
+<div class="dialog-footer">
+    <button type="button" class="btn btn-solid theme-secondary" data-bs-dismiss="dialog">Close</button>
+    <a href="{{modal.action_url}}{% if pagination_active %}?page={{old_page}}{%endif%}" class="btn btn-solid theme-{{modal.color}}">{{modal.action_text}}</a>
 </div>
 {% endif %}

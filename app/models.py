@@ -7,7 +7,7 @@ class User(UserMixin, db.Model):
     password = db.Column(db.String(32))
     is_admin = db.Column(db.Boolean(),default=False)
     is_reado = db.Column(db.Boolean(),default=False)
-    ui_theme = db.Column(db.String(16))
+    ui_theme = db.Column(db.String(16), default='darkly')
     ui_lmode = db.Column(db.Boolean(),default=False)
     dat_last = db.Column(db.DateTime())
     

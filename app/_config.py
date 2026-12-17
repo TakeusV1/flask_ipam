@@ -14,7 +14,9 @@ app_version = 'V2026.9'
 app_release_date = '09/2026'
 app_url = "http://0.0.0.0"
 
-app_theme = ['default', 'spacelab', 'lumen', 'simplex', 'zephyr', 'cerulean', 'brite', 'materia', 'litera']
+## UI Themes (Bootswatch 6) : files in app/static/css/bootstrap/<name>.min.css
+app_theme = ['darkly', 'lumen', 'cerulean']
+app_default_theme = 'darkly'
 class Configuration:
     # replace SECRET_KEY with value from "openssl rand -hex 32" or similar for STATIC sessions
     # With actual configuration, every application restart, user have to re-login...

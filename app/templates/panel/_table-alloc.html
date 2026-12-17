@@ -12,9 +12,9 @@
             hx-get="{{ url_for('inventory.item_view_modal',item_id=allocation.device_id) }}" 
             hx-trigger="click" 
             hx-target="#modal-view" 
-            data-bs-toggle="modal" 
+            data-bs-toggle="dialog" 
             data-bs-target="#modal-view" 
-            class="btn btn-sm btn-outline-primary"
+            class="btn btn-sm btn-outline theme-primary"
             style="padding-top:1px;padding-bottom:1px"
         > Details
         </button>
@@ -22,7 +22,7 @@
         N/A
         {% endif %}
     </td>
-    <td>{% if allocation.is_dhcp %}<span class="badge text-bg-secondary" style="margin-right: 0.5rem;">DHCP</span>{% endif %}{% if allocation.is_gateway %}<span class="badge text-bg-primary" style="margin-right: 0.5rem;">GATEWAY</span>{% endif %}{% if allocation.is_decom %}<span class="badge text-bg-warning" style="margin-right: 0.5rem;">DECOM</span>{% endif %}</td>
+    <td>{% if allocation.is_dhcp %}<span class="badge theme-secondary" style="margin-right: 0.5rem;">DHCP</span>{% endif %}{% if allocation.is_gateway %}<span class="badge theme-primary" style="margin-right: 0.5rem;">GATEWAY</span>{% endif %}{% if allocation.is_decom %}<span class="badge theme-warning" style="margin-right: 0.5rem;">DECOM</span>{% endif %}</td>
     {% if current_user.is_reado == False %}
     <td>
         {% if allocation.is_used %}
@@ -30,24 +30,24 @@
             hx-get="{{ url_for('network.allocation_edit_modal',net_id=network.id,ipv4=allocation.ipv4) }}?page={{active_page}}&item={{allocation.ipv4}}" 
             hx-trigger="click" 
             hx-target="#modal-edit" 
-            data-bs-toggle="modal" 
+            data-bs-toggle="dialog" 
             data-bs-target="#modal-edit" 
-            class="btn btn-sm btn-outline-info"
+            class="btn btn-sm btn-outline theme-info"
             style="padding-top:1px;padding-bottom:1px"
             > Edit
         </button>
         {% if allocation.is_decom %}
-        <a href="{{ url_for('network.allocation_decom',action=2,net_id=network.id,ipv4=allocation.ipv4) }}?page={{active_page}}&item={{allocation.ipv4}}" class="btn btn-sm btn-outline-primary" style="padding-top:1px;padding-bottom:1px">Undecom</a>
+        <a href="{{ url_for('network.allocation_decom',action=2,net_id=network.id,ipv4=allocation.ipv4) }}?page={{active_page}}&item={{allocation.ipv4}}" class="btn btn-sm btn-outline theme-primary" style="padding-top:1px;padding-bottom:1px">Undecom</a>
         {% else %}
-        <a href="{{ url_for('network.allocation_decom',action=1,net_id=network.id,ipv4=allocation.ipv4) }}?page={{active_page}}&item={{allocation.ipv4}}" class="btn btn-sm btn-outline-warning" style="padding-top:1px;padding-bottom:1px">Decom</a>
+        <a href="{{ url_for('network.allocation_decom',action=1,net_id=network.id,ipv4=allocation.ipv4) }}?page={{active_page}}&item={{allocation.ipv4}}" class="btn btn-sm btn-outline theme-warning" style="padding-top:1px;padding-bottom:1px">Decom</a>
         {% endif %}
         <button 
             hx-get="{{ url_for('network.allocation_del_modal',net_id=network.id,ipv4=allocation.ipv4) }}?page={{active_page}}&item={{allocation.ipv4}}" 
             hx-trigger="click" 
             hx-target="#modal-del" 
-            data-bs-toggle="modal" 
+            data-bs-toggle="dialog" 
             data-bs-target="#modal-del" 
-            class="btn btn-sm btn-outline-danger"
+            class="btn btn-sm btn-outline theme-danger"
             style="padding-top:1px;padding-bottom:1px"
             > Unallocate
         </button>
@@ -56,9 +56,9 @@
             hx-get="{{ url_for('network.allocation_edit_modal',net_id=network.id,ipv4=allocation.ipv4) }}?page={{active_page}}&item={{allocation.ipv4}}" 
             hx-trigger="click" 
             hx-target="#modal-edit" 
-            data-bs-toggle="modal" 
+            data-bs-toggle="dialog" 
             data-bs-target="#modal-edit" 
-            class="btn btn-sm btn-outline-success"
+            class="btn btn-sm btn-outline theme-success"
             style="padding-top:1px;padding-bottom:1px"
             > Allocate
         </button>

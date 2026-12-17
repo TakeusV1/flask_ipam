@@ -14,8 +14,8 @@
                     hx-target="#search-results"
                     hx-indicator=".htmx-indicator"
                 >
-                <a class="btn btn-outline-secondary" href="?view=change">change view</a>
-                <a class="btn btn-outline-secondary" href="?view=hide_dhcp">Hide DHCP</a>
+                <a class="btn btn-outline theme-secondary" href="?view=change">change view</a>
+                <a class="btn btn-outline theme-secondary" href="?view=hide_dhcp">Hide DHCP</a>
             </div>
         </div>
         <!-- IPV4 TABLE -->
@@ -56,32 +56,8 @@
 </div>
 
 <!-- MODAL -->
-<div id="modal-del"
-    class="modal modal-blur fade"
-    style="display: none"
-    aria-hidden="false"
-    tabindex="-1">
-    <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
-        <div class="modal-content"></div>
-    </div>
-</div>
-<div id="modal-edit"
-    class="modal modal-blur fade"
-    style="display: none"
-    aria-hidden="false"
-    tabindex="-1">
-    <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
-        <div class="modal-content"></div>
-    </div>
-</div>
-<div id="modal-view"
-    class="modal modal-blur fade"
-    style="display: none"
-    aria-hidden="false"
-    tabindex="-1">
-    <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
-        <div class="modal-content"></div>
-    </div>
-</div>
+<dialog id="modal-del" class="dialog dialog-lg"></dialog>
+<dialog id="modal-edit" class="dialog dialog-lg"></dialog>
+<dialog id="modal-view" class="dialog dialog-lg"></dialog>
 <script src="{{ url_for('static',filename='js/custom.js') }}"></script>
 {% endblock %}

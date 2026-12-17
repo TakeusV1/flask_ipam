@@ -9,18 +9,18 @@
     <meta name="author" content="Takeus">
     <meta name="copyright" content="Takeus 2024">
     <!-- CSS/LINKS -->
-    <link rel="icon" type="image/png" href="{{ url_for('static',filename='/img/logo.png') }}" />
-    <link rel="stylesheet" href="https://bootswatch.com/5/zephyr/bootstrap.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="icon" type="image/png" href="{{ url_for('static',filename='img/logo.png') }}" />
+    <link rel="stylesheet" href="{{ url_for('static',filename='css/bootstrap/' ~ ui_theme ~ '.min.css') }}"/>
 </head>
 <body>
     <div class="px-4 pt-5 my-5 text-center">
-        <h1 class="display-4 fw-bold">{{HTTP_ERROR[0]}} <u>{{HTTP_ERROR[1]}}</u></h1>
-        <div class="col-lg-6 mx-auto">
-            <p class="lead mb-4">{{HTTP_ERROR[2]}}</p>
+        <h1 class="fs-4xl fw-bold">{{HTTP_ERROR[0]}} <u>{{HTTP_ERROR[1]}}</u></h1>
+        <div class="lg:col-6 mx-auto">
+            <p class="fs-lg mb-4">{{HTTP_ERROR[2]}}</p>
             {% if HTTP_ERROR[0] != "503" %}
-            <div class="d-grid gap-2 d-sm-flex justify-content-sm-center mb-5">
-                <a type="button" class="btn btn-primary btn-lg px-4 me-sm-3" href="/">Home</a>
-                <button type="button" class="btn btn-outline-secondary btn-lg px-4" onclick="location.reload();">Reload</button>
+            <div class="d-grid gap-2 sm:d-flex sm:justify-content-center mb-5">
+                <a class="btn btn-solid theme-primary btn-lg px-4 sm:me-3" href="/">Home</a>
+                <button type="button" class="btn btn-outline theme-secondary btn-lg px-4" onclick="location.reload();">Reload</button>
             </div>
             {% endif %}
         </div>

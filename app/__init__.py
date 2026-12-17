@@ -1,4 +1,5 @@
 from flask import Flask
+from flask_login import current_user
 from flask import abort, request, jsonify, make_response, render_template
 from werkzeug.middleware.proxy_fix import ProxyFix
 from datetime import datetime
@@ -21,6 +22,13 @@ def create_app():
     app.config.from_object(Configuration)
     
     app.jinja_env.globals['app_version'] = app_version
+    app.jinja_env.globals['app_themes'] = app_theme
+
+    ## UI THEME (fallback to default theme for anonymous users or old/unknown theme names)
+    @app.context_processor
+    def inject_ui_theme():
+        theme = getattr(current_user, 'ui_theme', None)
+        return {'ui_theme': theme if theme in app_theme else app_default_theme}
         
     login_manager.init_app(app)
     db.init_app(app)
